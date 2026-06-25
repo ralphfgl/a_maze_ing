@@ -16,7 +16,9 @@ class MazeGeneration(ABC):
 class DFS(MazeGeneration):
     """Depth First Search algorithm"""
 
-    def direc(self, pos: List, themaze: List[List[Cellule]]) -> str | bool:
+    def direc(
+        self, pos: List[int], themaze: List[List[Cellule]]
+    ) -> str | bool:
         """Pick randomly an unvisited direction
 
         Args:
@@ -36,7 +38,9 @@ class DFS(MazeGeneration):
             return False
         return random.choice(direction)
 
-    def dor_gen_exit(self, pos: List, themaze: List[List[Cellule]]) -> None:
+    def dor_gen_exit(
+        self, pos: List[int], themaze: List[List[Cellule]]
+    ) -> None:
         """Open the wall in the cell that is entered
 
         Args:
@@ -55,7 +59,9 @@ class DFS(MazeGeneration):
         else:
             themaze[pos[1]][pos[0]].wall &= 0b1111
 
-    def dor_gen_enter(self, pos: List, themaze: List[List[Cellule]]) -> None:
+    def dor_gen_enter(
+        self, pos: List[int], themaze: List[List[Cellule]]
+    ) -> None:
         """Open the wall in the cell that is entered
 
         Args:
@@ -74,7 +80,7 @@ class DFS(MazeGeneration):
         else:
             themaze[pos[1]][pos[0]].wall &= 0b1111
 
-    def backtrack(self, pos: list, themaze: List[List[Cellule]]) -> None:
+    def backtrack(self, pos: List[int], themaze: List[List[Cellule]]) -> None:
         """Recurse throught the grid to generate the maze
 
         Args:

@@ -52,7 +52,7 @@ class MazeGenerator:
         themaze2 = [[Cellule() for _ in range(width)] for _ in range(height)]
         return themaze2
 
-    def forty_two(self, width: int, height: int, pos: list) -> bool:
+    def forty_two(self, width: int, height: int, pos: List[int]) -> bool:
         """Check if position is in the 42 pattern
 
         Args:
@@ -81,7 +81,7 @@ class MazeGenerator:
                 verif = False
         return verif
 
-    def genbigmaz(self, width: int, height: int) -> list[list]:
+    def genbigmaz(self, width: int, height: int) -> List[List[Cellule]]:
         """Initialize the maze without the 42 pattern
 
         Args:
@@ -102,12 +102,12 @@ class MazeGenerator:
             themaze.append(linge)
         return themaze
 
-    def render(self, show_solution: bool = False):
+    def render(self, show_solution: bool = False) -> None:
         """Render the maze with Ascii characters,
         optionally showing solution path
         """
 
-        row: List = []
+        row: List[Cellule] = []
         wc = f"{self.wall_color}█{self.reset_color}"
         sc = "·"
 

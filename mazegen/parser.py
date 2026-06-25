@@ -42,7 +42,7 @@ def parse_config(filename: str) -> ConfigFile:
         ConfigFile object, fully validated"""
 
     try:
-        data: dict[str, str | Tuple] = {}
+        data: dict[str, str | Tuple[int, int]] = {}
         with open(filename, "r") as f:
             for i, line in enumerate(f):
                 line = line.strip()

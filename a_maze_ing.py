@@ -5,8 +5,9 @@ import sys
 from mazegen import MazeGenerator
 
 
-def print_help():
+def print_help() -> None:
     """Print available command"""
+
     print("\n" + "=" * 50 + "\n")
     print("COMMANDS:")
     print("  r     -> Recreate a new maze")
@@ -19,8 +20,9 @@ def print_help():
     print("=" * 50 + "\n")
 
 
-def print_colors():
+def print_colors() -> None:
     """Print available colors"""
+
     print("\nAvailable colors:")
     print("  1=Red      2=Green    3=Yellow   4=Blue")
     print("  5=Magenta  6=Cyan     7=White")
@@ -104,11 +106,11 @@ def main() -> None:
             maze.change_pattern_color(color)
             input("\nPress Enter to continue...")
 
-        elif cmd == "h" or cmd == help:
+        elif cmd == "h" or cmd == "help":
             print_help()
             input("Press Enter to continue...")
 
-        elif cmd == "q" or cmd == "quit" or cmd == exit:
+        elif cmd == "q" or cmd == "quit" or cmd == "exit":
             print("Program terminated.")
             running = False
 

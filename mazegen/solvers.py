@@ -35,8 +35,8 @@ class BFS(MazeSolver):
         return True
 
     def direc(
-        self, pos: List, themaze: List[List[Cellule]], conf: ConfigFile
-    ) -> List:
+        self, pos: List[int], themaze: List[List[Cellule]], conf: ConfigFile
+    ) -> List[str]:
         """Pick randomly an unvisited direction, not obstructed by a wall
 
         Args:
@@ -72,9 +72,7 @@ class BFS(MazeSolver):
             direction.remove("S")
         return direction
 
-    def solve(
-        self, conf: ConfigFile, themaze: List[List[Cellule]]
-    ) -> List[str]:
+    def solve(self, conf: ConfigFile, themaze: List[List[Cellule]]) -> Any:
         """Start the solving algorithm
 
         Args:
@@ -84,10 +82,10 @@ class BFS(MazeSolver):
         """
 
         idx: int = 0
-        path: List = []
-        vis: List[List[int, int, List]] = [  # type: ignore
+        path: List[str] = []
+        vis: List[List[int, int, List[str]]] = [  # type: ignore
             [conf.entry[0], conf.entry[1], path]
-            ]
+        ]
         while True:
             if vis[idx][0] == conf.exit_[0] and vis[idx][1] == conf.exit_[1]:
                 x, y = conf.entry[0], conf.entry[1]
@@ -157,8 +155,11 @@ class A_star:
         return True
 
     def direc(
-        self, pos: List, themaze: List[List[Cellule]], direction: List
-    ) -> List[str]:
+        self,
+        pos: List[int],
+        themaze: List[List[Cellule]],
+        direction: List[str],
+    ) -> Any:
         """Pick randomly an unvisited direction, not obstructed by a wall
 
         Args:
@@ -191,9 +192,9 @@ class A_star:
     def faster(
         self,
         direction: Any,
-        pos: List,
-        pos_exit: List,
-    ) -> List[str]:
+        pos: List[int],
+        pos_exit: List[int],
+    ) -> Any:
         direction = ["N", "S", "E", "W"]
         long = pos[0] - pos_exit[0]
         height = pos[1] - pos_exit[1]
@@ -214,10 +215,10 @@ class A_star:
 
     def backtrack_line(
         self,
-        pos: List,
+        pos: List[int],
         themaze: List[List[Cellule]],
-        greenline: List,
-        pos_exit: List,
+        greenline: List[str],
+        pos_exit: List[int],
     ) -> None:
         if themaze[pos[1]][pos[0]].enter is False:
             themaze[pos[1]][pos[0]].enter = True
@@ -231,25 +232,25 @@ class A_star:
                 return
             greenline.append(direction)
             themaze[pos[1]][pos[0]].line = True
-            if direction == "N":
+            if "N" in direction:
                 pos[1] -= 1
                 self.backtrack_line(pos, themaze, greenline, pos_exit)
                 pos[1] += 1
                 direction = self.faster(direction, pos, pos_exit)
                 direction = self.direc(pos, themaze, direction)
-            elif direction == "W":
+            elif "W" in direction:
                 pos[0] -= 1
                 self.backtrack_line(pos, themaze, greenline, pos_exit)
                 pos[0] += 1
                 direction = self.faster(direction, pos, pos_exit)
                 direction = self.direc(pos, themaze, direction)
-            elif direction == "E":
+            elif "E" in direction:
                 pos[0] += 1
                 self.backtrack_line(pos, themaze, greenline, pos_exit)
                 pos[0] -= 1
                 direction = self.faster(direction, pos, pos_exit)
                 direction = self.direc(pos, themaze, direction)
-            elif direction == "S":
+            elif "S" in direction:
                 pos[1] += 1
                 self.backtrack_line(pos, themaze, greenline, pos_exit)
                 pos[1] -= 1
