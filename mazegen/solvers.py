@@ -83,7 +83,7 @@ class BFS(MazeSolver):
 
         idx: int = 0
         path: List[str] = []
-        vis: List[List[int, int, List[str]]] = [  # type: ignore
+        vis: List[List[int | List[str]]] = [
             [conf.entry[0], conf.entry[1], path]
         ]
         while True:

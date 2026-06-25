@@ -73,22 +73,22 @@ class MazeGenerator:
             True if the position is on the logo, False otherwise
         """
         verif = False
-        ok = height // 2
-        ok1 = width // 2
-        if pos[0] <= ok + 2 and pos[0] >= ok - 2:
-            if pos[1] <= ok1 + 3 and pos[1] >= ok1 - 3 and pos[1] != ok1:
+        off_y = height // 2
+        off_x = width // 2
+        if pos[1] <= off_y + 2 and pos[1] >= off_y - 2:
+            if pos[0] <= off_x + 3 and pos[0] >= off_x - 3 and pos[0] != off_x:
                 verif = True
-        if pos[0] <= ok + 2 and pos[0] >= ok + 1:
-            if pos[1] >= ok1 - 3 and pos[1] <= ok1 - 2:
+        if pos[1] <= off_y + 2 and pos[1] >= off_y + 1:
+            if pos[0] >= off_x - 3 and pos[0] <= off_x - 2:
                 verif = False
-        if pos[0] == ok + 1:
-            if pos[1] <= ok1 + 3 and pos[1] >= ok1 + 2:
+        if pos[1] == off_y + 1:
+            if pos[0] <= off_x + 3 and pos[0] >= off_x + 2:
                 verif = False
-        if pos[0] == ok - 1:
-            if pos[1] == ok1 + 2 or pos[1] == ok1 + 1:
+        if pos[1] == off_y - 1:
+            if pos[0] == off_x + 2 or pos[0] == off_x + 1:
                 verif = False
-        if pos[0] == ok - 1 or pos[0] == ok - 2:
-            if pos[1] == ok1 - 2 or pos[1] == ok1 - 1:
+        if pos[1] == off_y - 1 or pos[1] == off_y - 2:
+            if pos[0] == off_x - 2 or pos[0] == off_x - 1:
                 verif = False
         return verif
 
@@ -110,7 +110,7 @@ class MazeGenerator:
         for j in range(height):
             linge = []
             for i in range(width):
-                if self.forty_two(width, height, [j, i]) is True:
+                if self.forty_two(width, height, [i, j]) is True:
                     linge.append(Cellule(visited=True, static=True))
                 else:
                     linge.append(Cellule())
