@@ -103,10 +103,10 @@ The application uses a text configuration file.
 Example:
 
 ```txt
-WIDTH=24
-HEIGHT=18
+WIDTH=10
+HEIGHT=10
 ENTRY=0,0
-EXIT=22,15
+EXIT=9,9
 OUTPUT_FILE=maze.txt
 PERFECT=True
 
