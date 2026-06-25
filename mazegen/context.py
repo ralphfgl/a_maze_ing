@@ -24,8 +24,19 @@ class MazeGenerator:
             self.conf.seed = random.randint(0, 9999999)
         # generate maze
         random.seed(self.conf.seed)
+
+        pos = [
+            random.randint(0, self.conf.width - 1),
+            random.randint(0, self.conf.height - 1),
+        ]
+        while self.forty_two(self.conf.width, self.conf.height, pos) is False:
+            pos = [
+                random.randint(0, self.conf.width - 1),
+                random.randint(0, self.conf.height - 1),
+            ]
+
         self.algo = DFS()
-        self.algo.generate(self.conf, self.themaze)
+        self.algo.generate(pos, self.conf, self.themaze)
         if not self.conf.perfect:
             if not self.conf.cycle_probability:
                 self.conf.cycle_probability = 0.3
@@ -81,7 +92,11 @@ class MazeGenerator:
                 verif = False
         return verif
 
-    def genbigmaz(self, width: int, height: int) -> List[List[Cellule]]:
+    def genbigmaz(
+        self,
+        width: int,
+        height: int,
+    ) -> List[List[Cellule]]:
         """Initialize the maze without the 42 pattern
 
         Args:
@@ -249,8 +264,19 @@ class MazeGenerator:
             self.themaze = self.genlitmaz(self.conf.width, self.conf.height)
         else:
             self.themaze = self.genbigmaz(self.conf.width, self.conf.height)
+
+        pos = [
+            random.randint(0, self.conf.width - 1),
+            random.randint(0, self.conf.height - 1),
+        ]
+        while self.forty_two(self.conf.width, self.conf.height, pos) is True:
+            pos = [
+                random.randint(0, self.conf.width - 1),
+                random.randint(0, self.conf.height - 1),
+            ]
+
         self.algo = DFS()
-        self.algo.generate(self.conf, self.themaze)
+        self.algo.generate(pos, self.conf, self.themaze)
         if not self.conf.perfect:
             self.cycle_probability = 0.3
             self.cyclic_maze()

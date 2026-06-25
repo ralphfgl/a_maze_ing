@@ -9,7 +9,9 @@ class MazeGeneration(ABC):
     """Interface for maze generation algorithm"""
 
     @abstractmethod
-    def generate(self, conf: ConfigFile, themaze: List[List[Cellule]]) -> None:
+    def generate(
+        self, pos: List[int], conf: ConfigFile, themaze: List[List[Cellule]]
+    ) -> None:
         pass
 
 
@@ -26,13 +28,29 @@ class DFS(MazeGeneration):
             themaze: array of Cellule
         """
         direction = ["N", "W", "E", "S"]
-        if pos[1] == 0 or themaze[pos[1] - 1][pos[0]].visited is True:
+        if (
+            pos[1] == 0
+            or themaze[pos[1] - 1][pos[0]].visited is True
+            or themaze[pos[1] - 1][pos[0]].static is True
+        ):
             direction.remove("N")
-        if pos[0] == 0 or themaze[pos[1]][pos[0] - 1].visited is True:
+        if (
+            pos[0] == 0
+            or themaze[pos[1]][pos[0] - 1].visited is True
+            or themaze[pos[1]][pos[0] - 1].static is True
+        ):
             direction.remove("W")
-        if pos[0] == pos[2] - 1 or themaze[pos[1]][pos[0] + 1].visited is True:
+        if (
+            pos[0] == pos[2] - 1
+            or themaze[pos[1]][pos[0] + 1].visited is True
+            or themaze[pos[1]][pos[0] + 1].static is True
+        ):
             direction.remove("E")
-        if pos[1] == pos[3] - 1 or themaze[pos[1] + 1][pos[0]].visited is True:
+        if (
+            pos[1] == pos[3] - 1
+            or themaze[pos[1] + 1][pos[0]].visited is True
+            or themaze[pos[1] + 1][pos[0]].static is True
+        ):
             direction.remove("S")
         if not direction:
             return False
@@ -87,7 +105,10 @@ class DFS(MazeGeneration):
             pos: starting position on the grid
             themaze: array of Cellule, modified in place by the algorithm
         """
-        if themaze[pos[1]][pos[0]].visited is False:
+        if (
+            themaze[pos[1]][pos[0]].visited is False
+            and themaze[pos[1]][pos[0]].static is False
+        ):
             self.dor_gen_exit(pos, themaze)
             themaze[pos[1]][pos[0]].visited = True
 
@@ -127,7 +148,9 @@ class DFS(MazeGeneration):
                 direction = self.direc(pos, themaze)
         return
 
-    def generate(self, conf: ConfigFile, themaze: List[List[Cellule]]) -> None:
+    def generate(
+        self, pos: List[int], conf: ConfigFile, themaze: List[List[Cellule]]
+    ) -> None:
         """Start the generation algorithm
 
         Args:
@@ -135,8 +158,8 @@ class DFS(MazeGeneration):
             themaze: array of Cellule
         """
         pos = [
-            random.randint(0, conf.width - 1),
-            random.randint(0, conf.height - 1),
+            pos[0],
+            pos[1],
             conf.width,
             conf.height,
         ]
