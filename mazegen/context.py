@@ -58,6 +58,22 @@ class MazeGenerator:
             "6": ("\033[36m", "Cyan"),
             "7": ("\033[37m", "White"),
         }
+        if (
+            self.forty_two(
+                self.conf.width,
+                self.conf.width,
+                [self.conf.entry[0], self.conf.entry[1]],
+            )
+            is True
+            or self.forty_two(
+                self.conf.width,
+                self.conf.width,
+                [self.conf.exit_[0], self.conf.exit_[1]],
+            )
+            is True
+        ):
+            print("Entry or Exit inside the 42 pattern")
+            sys.exit(1)
         self.find_solution()
 
     def genlitmaz(self, width: int, height: int) -> List[List[Cellule]]:
