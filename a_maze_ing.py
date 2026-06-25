@@ -111,8 +111,8 @@ def main() -> None:
             input("Press Enter to continue...")
 
         elif cmd == "q" or cmd == "quit" or cmd == "exit":
-            print("Program terminated.")
             running = False
+            print("Program terminated.")
 
         else:
             print(f"\nUnknown command : '{cmd}'")

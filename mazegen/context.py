@@ -29,11 +29,12 @@ class MazeGenerator:
             random.randint(0, self.conf.width - 1),
             random.randint(0, self.conf.height - 1),
         ]
-        while self.forty_two(self.conf.width, self.conf.height, pos) is False:
+        while self.forty_two(self.conf.width, self.conf.height, pos) is True:
             pos = [
                 random.randint(0, self.conf.width - 1),
                 random.randint(0, self.conf.height - 1),
             ]
+            print(pos)
 
         self.algo = DFS()
         self.algo.generate(pos, self.conf, self.themaze)
