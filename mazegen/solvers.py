@@ -1,4 +1,3 @@
-import random
 from abc import ABC, abstractmethod
 from typing import List, Any
 from .parser import ConfigFile
@@ -84,9 +83,11 @@ class BFS(MazeSolver):
             greenline: solution path list
         """
 
-        idx = 0
+        idx: int = 0
         path: List = []
-        vis = [[conf.entry[0], conf.entry[1], path]]
+        vis: List[List[int, int, List]] = [  # type: ignore
+            [conf.entry[0], conf.entry[1], path]
+            ]
         while True:
             if vis[idx][0] == conf.exit_[0] and vis[idx][1] == conf.exit_[1]:
                 x, y = conf.entry[0], conf.entry[1]
