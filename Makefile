@@ -11,8 +11,11 @@ install:
 	pip install mazegen-1.0.0-py3-none-any.whl
 
 clean:
-	find . -type f -name "*.pyc" -delete
-	find . -type d -name "*mypy_cache" -exec rm -rf {} +
+	@ find . -type f -name "*.pyc" -delete
+	@ find . -type d -name ".mypy_cache" -exec rm -rf {} +
+	@ find . -type d -name "__pycache__" -exec rm -rf {} +
+	@ rm -rf *.egg-info
+	@ rm maze.txt
 
 debug:
 	$(PYTHON) -m pdb $(MAIN) $(CONFIG)
