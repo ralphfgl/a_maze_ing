@@ -83,9 +83,7 @@ class BFS(MazeSolver):
 
         idx: int = 0
         path: List[str] = []
-        vis: List[List[int | List[str]]] = [
-            [conf.entry[0], conf.entry[1], path]
-        ]
+        vis: List[Any] = [[conf.entry[0], conf.entry[1], path]]
         while True:
             if vis[idx][0] == conf.exit_[0] and vis[idx][1] == conf.exit_[1]:
                 x, y = conf.entry[0], conf.entry[1]
